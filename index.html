@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Local Service Provider - Trusted electrical, plumbing and painting services for homes and businesses across Delhi, Gurgaon, Noida and nearby areas.">
+  <title>Local Service Provider | Reliable Services. Better Living.</title>
+  <!-- Google Fonts: Inter for crisp modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       CSS Variables & Exact Report Colour Palette (Table 2 & Appendix A)
+       ========================================================================== */
+    :root {
+      --navy-blue: #14305a;
+      --primary-blue: #1e5fa8;
+      --bright-blue: #2f80d6;
+      --light-blue: #eef5fc;
+      --white: #ffffff;
+      --dark-slate: #1f2d3d;
+      --muted-slate: #4f6277;
+      --border-light: #c9dcf0;
+      --border-input: #9bbbe0;
+      --success-bg: #e6f6ec;
+      --success-border: #2e8b57;
+      --success-text: #1b5e3a;
+      --error-text: #c92a2a;
+      --shadow-sm: 0 2px 8px rgba(20, 48, 90, 0.06);
+      --shadow-md: 0 8px 24px rgba(20, 48, 90, 0.1);
+    }
+
+    /* ==========================================================================
+       General Styles & CSS Box Model Reset
+       ========================================================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      background-color: var(--white);
+      color: var(--dark-slate);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       Header & Brand Identity
+       ========================================================================== */
+    header {
+      background-color: var(--navy-blue);
+      color: var(--white);
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text h1 {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text p {
+      font-size: 13px;
+      color: #d6e4f5;
+      margin: 0;
+      font-weight: 400;
+    }
+
+    /* ==========================================================================
+       Navigation Menu (Shared Across All 5 Views)
+       ========================================================================== */
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 9px 16px;
+      border-radius: 6px;
+      display: inline-block;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background-color: var(--bright-blue);
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       Main Content Container & Page View Transitions
+       ========================================================================== */
+    main {
+      width: 90%;
+      max-width: 1100px;
+      margin: 28px auto 40px;
+      padding: 10px 0;
+      flex: 1;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    .page-view.active-view {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      color: var(--navy-blue);
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      color: var(--navy-blue);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 22px 0 10px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    .page-subtitle {
+      color: var(--muted-slate);
+      font-size: 16px;
+      margin-bottom: 22px;
+    }
+
+    /* ==========================================================================
+       1. Home Page Hero Banner (Matching Figure 2)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      background-color: #1d3557;
+      background-image: linear-gradient(
+          95deg,
+          rgba(20, 48, 90, 0.88) 0%,
+          rgba(29, 53, 87, 0.72) 55%,
+          rgba(29, 53, 87, 0.42) 100%
+        ),
+        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center right;
+      color: var(--white);
+      padding: 72px 44px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 34px;
+    }
+
+    .hero-content {
+      max-width: 560px;
+    }
+
+    .hero h2 {
+      color: var(--white);
+      font-size: 40px;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #f0f5fc;
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--bright-blue);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 24px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(47, 128, 214, 0.3);
+    }
+
+    .btn:hover {
+      background-color: var(--primary-blue);
+      transform: translateY(-1px);
+    }
+
+    .btn-navy {
+      background-color: var(--primary-blue);
+      box-shadow: none;
+    }
+
+    .btn-navy:hover {
+      background-color: var(--navy-blue);
+    }
+
+    /* ==========================================================================
+       Home Service Cards (3-Column Flexbox Layout)
+       ========================================================================== */
+    .section-heading {
+      font-size: 26px;
+      color: var(--navy-blue);
+      margin-bottom: 16px;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 14px;
+    }
+
+    .card {
+      flex: 1 1 280px;
+      padding: 26px 24px;
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--bright-blue);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      background-color: var(--light-blue);
+      color: var(--primary-blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+      color: var(--navy-blue);
+    }
+
+    .card p {
+      color: var(--muted-slate);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .card a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .card a:hover {
+      color: var(--navy-blue);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       Home Trust Strip (Matching Figure 2 Bottom Strip)
+       ========================================================================== */
+    .trust-strip {
+      background-color: var(--light-blue);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      margin-top: 32px;
+      padding: 24px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+    }
+
+    .trust-icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--white);
+      border: 1.5px solid var(--primary-blue);
+      color: var(--primary-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trust-item span {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy-blue);
+    }
+
+    /* ==========================================================================
+       Tables (Services & Service Areas - Matching Figure 3 & Appendix A)
+       ========================================================================== */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      margin-top: 10px;
+      margin-bottom: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--white);
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--navy-blue);
+      padding-bottom: 8px;
+      margin-top: 12px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      background-color: var(--primary-blue);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    tr:nth-child(even) {
+      background-color: var(--light-blue);
+    }
+
+    td strong {
+      color: var(--navy-blue);
+    }
+
+    .price-badge {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--navy-blue);
+      background-color: #dcebfa;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--primary-blue);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    /* Info Callout Banner */
+    .info-banner {
+      background-color: var(--light-blue);
+      border-left: 4px solid var(--primary-blue);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .info-banner p {
+      margin: 0;
+      color: var(--dark-slate);
+      font-size: 15px;
+    }
+
+    /* ==========================================================================
+       4. Gallery Grid (Matching Figure 4 & Appendix A)
+       ========================================================================== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    .gallery figure {
+      margin: 0;
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .gallery figure:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gallery-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--light-blue);
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 0;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery figure:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery figcaption {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--navy-blue);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gallery-tag {
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--light-blue);
+      color: var(--primary-blue);
+      padding: 3px 9px;
+      border-radius: 12px;
+    }
+
+    /* ==========================================================================
+       5. Enquiry Form & Contact Layout (Matching Figure 5 & Appendix A)
+       ========================================================================== */
+    .contact-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: flex-start;
+      margin-top: 12px;
+    }
+
+    .contact-info {
+      flex: 1 1 280px;
+      background-color: var(--light-blue);
+      border: 1px solid var(--border-light);
+      padding: 26px 24px;
+      border-radius: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-item-icon {
+      width: 38px;
+      height: 38px;
+      background-color: var(--white);
+      color: var(--primary-blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-item h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-blue);
+      margin-bottom: 2px;
+    }
+
+    .contact-item p,
+    .contact-item a {
+      font-size: 14px;
+      color: var(--dark-slate);
+      text-decoration: none;
+      margin: 0;
+    }
+
+    .contact-item a:hover {
+      color: var(--primary-blue);
+      text-decoration: underline;
+    }
+
+    .contact-divider {
+      border: none;
+      border-top: 1px solid var(--border-light);
+      margin: 20px 0;
+    }
+
+    .contact-help h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy-blue);
+      margin-bottom: 6px;
+    }
+
+    .contact-help p {
+      font-size: 14px;
+      color: var(--muted-slate);
+      margin: 0;
+    }
+
+    form {
+      flex: 2 1 440px;
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      padding: 26px 28px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy-blue);
+      margin-bottom: 6px;
+    }
+
+    .required-star {
+      color: #d93025;
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-input);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--dark-slate);
+      background-color: var(--white);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="tel"]:focus,
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--bright-blue);
+      box-shadow: 0 0 0 3px rgba(47, 128, 214, 0.16);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 4px;
+    }
+
+    .radio-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--dark-slate);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .radio-option input[type="radio"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary-blue);
+      cursor: pointer;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    input[type="submit"],
+    button[type="submit"] {
+      background-color: var(--primary-blue);
+      color: var(--white);
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 26px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    input[type="submit"]:hover,
+    button[type="submit"]:hover {
+      background-color: var(--navy-blue);
+    }
+
+    input[type="reset"],
+    button[type="reset"] {
+      background-color: var(--light-blue);
+      color: var(--navy-blue);
+      border: 1px solid var(--border-light);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 22px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    input[type="reset"]:hover,
+    button[type="reset"]:hover {
+      background-color: #dcebfa;
+    }
+
+    /* Interactive Submission Feedback Box (Replaces alert()) */
+    .form-feedback {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 8px;
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-size: 14px;
+    }
+
+    .form-feedback.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .form-feedback h4 {
+      font-size: 16px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       Footer (Matching All Figures & Appendix A)
+       ========================================================================== */
+    footer {
+      background-color: var(--navy-blue);
+      color: var(--white);
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+      margin-top: auto;
+    }
+
+    footer p {
+      margin: 0;
+      color: #e2ecf8;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    footer a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: #8cc2ff;
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       Responsive Design Media Query (Exact 768px Breakpoint from Listing 1)
+       ========================================================================== */
+    @media screen and (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px 18px;
+        position: static;
+      }
+
+      .brand {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      nav {
+        width: 100%;
+      }
+
+      nav ul {
+        flex-direction: column;
+        width: 100%;
+        gap: 6px;
+      }
+
+      nav li {
+        width: 100%;
+      }
+
+      nav a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 11px 14px;
+      }
+
+      main {
+        width: 95%;
+        margin: 18px auto 30px;
+        padding: 8px 0;
+      }
+
+      .hero {
+        padding: 42px 22px;
+      }
+
+      .hero h2 {
+        font-size: 28px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .trust-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-layout {
+        flex-direction: column;
+      }
+
+      .contact-info,
+      form {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+
+      table {
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px 16px;
+      }
+
+      .footer-links {
+        justify-content: center;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       SHARED HEADER & NAVIGATION MENU (Module 1 & 2)
+       ======================================================================== -->
+  <header>
+    <a class="brand" data-target="home" onclick="navigateTo('home')" aria-label="Local Service Provider Home">
+      <div class="brand-icon">
+        <!-- Crisp White House Icon matching report screenshots -->
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Local Service Provider</h1>
+        <p>Reliable Services. Better Living.</p>
+      </div>
+    </a>
+
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><a href="#home" data-nav="home" class="active" onclick="navigateTo('home'); return false;">Home</a></li>
+        <li><a href="#services" data-nav="services" onclick="navigateTo('services'); return false;">Services</a></li>
+        <li><a href="#gallery" data-nav="gallery" onclick="navigateTo('gallery'); return false;">Gallery</a></li>
+        <li><a href="#areas" data-nav="areas" onclick="navigateTo('areas'); return false;">Service Areas</a></li>
+        <li><a href="#contact" data-nav="contact" onclick="navigateTo('contact'); return false;">Enquiry</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER (Contains All 5 Sitemap Views)
+       ======================================================================== -->
+  <main>
+
+    <!-- ======================================================================
+         1. HOME PAGE VIEW (index.html)
+         ====================================================================== -->
+    <section id="view-home" class="page-view active-view" aria-labelledby="home-hero-heading">
+      <!-- Hero Banner -->
+      <div class="hero">
+        <div class="hero-content">
+          <h2 id="home-hero-heading">Your Local Service Provider</h2>
+          <p>We provide trusted electrical, plumbing and painting services for homes and businesses.</p>
+          <a href="#contact" class="btn" onclick="navigateTo('contact'); return false;">Get an Enquiry</a>
+        </div>
+      </div>
+
+      <!-- Our Services Cards -->
+      <h2 class="section-heading">Our Services</h2>
+      <div class="cards">
+        <!-- Card 1: Electrical Work -->
+        <article class="card">
+          <div>
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+              </svg>
+            </div>
+            <h3>Electrical Work</h3>
+            <p>Repairs, installations, wiring and more.</p>
+          </div>
+          <a href="#services" onclick="navigateTo('services'); return false;">Learn More &rarr;</a>
+        </article>
+
+        <!-- Card 2: Plumbing Work -->
+        <article class="card">
+          <div>
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <h3>Plumbing Work</h3>
+            <p>Leak repairs, fittings, pipe installation and more.</p>
+          </div>
+          <a href="#services" onclick="navigateTo('services'); return false;">Learn More &rarr;</a>
+        </article>
+
+        <!-- Card 3: Painting Work -->
+        <article class="card">
+          <div>
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="14" height="6" rx="1"/>
+                <path d="M17 6h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-7v4"/>
+                <rect x="10" y="17" width="4" height="4" rx="1"/>
+              </svg>
+            </div>
+            <h3>Painting Work</h3>
+            <p>Interior &amp; exterior painting, repainting and touch-ups.</p>
+          </div>
+          <a href="#services" onclick="navigateTo('services'); return false;">Learn More &rarr;</a>
+        </article>
+      </div>
+
+      <!-- Trust Badges Strip -->
+      <div class="trust-strip" aria-label="Key Service Guarantees">
+        <div class="trust-item">
+          <div class="trust-icon-circle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <span>Trusted &amp; Reliable</span>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon-circle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15 15"/>
+            </svg>
+          </div>
+          <span>On-Time Service</span>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon-circle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <span>Quality Work</span>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon-circle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <span>Wide Coverage</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. SERVICES PAGE VIEW (services.html)
+         ====================================================================== -->
+    <section id="view-services" class="page-view" aria-labelledby="services-heading">
+      <h2 id="services-heading">Our Services</h2>
+      <p class="page-subtitle">We offer a range of professional services to meet your home and business needs.</p>
+
+      <h3>Services Offered</h3>
+      <div class="table-wrapper">
+        <table>
+          <caption style="position:absolute;left:-9999px;">Services Offered and Starting Charges</caption>
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col">Description</th>
+              <th scope="col">Starting Charge</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Electrical Work</strong></td>
+              <td>Repairs, installations, wiring, switchboard upgrades, etc.</td>
+              <td><span class="price-badge">&#8377; 300</span></td>
+            </tr>
+            <tr>
+              <td><strong>Plumbing Work</strong></td>
+              <td>Leak repairs, tap fittings, pipe installation, drain cleaning, etc.</td>
+              <td><span class="price-badge">&#8377; 400</span></td>
+            </tr>
+            <tr>
+              <td><strong>Painting Work</strong></td>
+              <td>Interior &amp; exterior painting, repainting, wall touch-ups, etc.</td>
+              <td><span class="price-badge">&#8377; 500</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Service Highlights Cards -->
+      <h3>What's Included With Every Visit</h3>
+      <div class="cards">
+        <div class="card">
+          <div>
+            <h3>Transparent Inspection</h3>
+            <p>Upfront inspection and clear cost estimate before any repair or installation work begins.</p>
+          </div>
+          <a href="#contact" onclick="selectServiceAndEnquire('Electrical Work'); return false;">Book Electrical &rarr;</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Verified Technicians</h3>
+            <p>Skilled electricians, plumbers, and painters equipped with standard safety gear and tools.</p>
+          </div>
+          <a href="#contact" onclick="selectServiceAndEnquire('Plumbing Work'); return false;">Book Plumbing &rarr;</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Clean Finish Guarantee</h3>
+            <p>Neat workmanship with post-service cleanup for residential flats, offices, and shops.</p>
+          </div>
+          <a href="#contact" onclick="selectServiceAndEnquire('Painting Work'); return false;">Book Painting &rarr;</a>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Need a custom quote or multiple services?</strong> Send us your requirement and our team will respond promptly.</p>
+        <a href="#contact" class="btn btn-navy" onclick="navigateTo('contact'); return false;">Request an Enquiry</a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SERVICE AREAS PAGE VIEW (areas.html)
+         ====================================================================== -->
+    <section id="view-areas" class="page-view" aria-labelledby="areas-heading">
+      <h2 id="areas-heading">Service Areas</h2>
+      <p class="page-subtitle">Fast doorstep dispatch across Delhi NCR with clear response times for every zone.</p>
+
+      <h3>Coverage &amp; Response Times</h3>
+      <div class="table-wrapper">
+        <table>
+          <caption style="position:absolute;left:-9999px;">Service Areas, Available Services, and Estimated Response Time</caption>
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">Services Available</th>
+              <th scope="col">Response Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Delhi (North)</strong></td>
+              <td>Electrical, Plumbing, Painting</td>
+              <td><span class="time-badge">&#9201; Within 2 hours</span></td>
+            </tr>
+            <tr>
+              <td><strong>Delhi (South)</strong></td>
+              <td>Electrical, Plumbing, Painting</td>
+              <td><span class="time-badge">&#9201; Within 2 hours</span></td>
+            </tr>
+            <tr>
+              <td><strong>Gurgaon</strong></td>
+              <td>Electrical, Plumbing, Painting</td>
+              <td><span class="time-badge">&#9201; Within 4 hours</span></td>
+            </tr>
+            <tr>
+              <td><strong>Noida</strong></td>
+              <td>Electrical, Plumbing, Painting</td>
+              <td><span class="time-badge">&#9201; Within 4 hours</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div>
+            <h3>Nearby NCR Locations</h3>
+            <p>We also accept scheduled bookings for Greater Noida, Ghaziabad, and Faridabad for full-day electrical, plumbing, and painting projects.</p>
+          </div>
+          <a href="#contact" onclick="navigateTo('contact'); return false;">Check Availability &rarr;</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Operating Hours</h3>
+            <p>Monday to Sunday: 8:00 AM – 8:00 PM. Urgent electrical fault and active pipe-leak assistance available on priority callout.</p>
+          </div>
+          <a href="tel:+919876543210">Call +91 98765 43210 &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. GALLERY PAGE VIEW (gallery.html)
+         ====================================================================== -->
+    <section id="view-gallery" class="page-view" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Our Work Gallery</h2>
+      <p class="page-subtitle">Take a look at some of our completed projects.</p>
+
+      <div class="gallery">
+        <!-- Item 1: Electrical Installation -->
+        <figure>
+          <div class="gallery-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80"
+              alt="Electrical distribution MCB panel box installation with neat wiring"
+              onerror="this.src='https://placehold.co/800x600/eef5fc/14305a?text=Electrical+Installation'">
+          </div>
+          <figcaption>
+            <span>Electrical Installation</span>
+            <span class="gallery-tag">Electrical</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 2: Plumbing Repair -->
+        <figure>
+          <div class="gallery-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=800&q=80"
+              alt="Under-sink chrome pipe and trap plumbing repair"
+              onerror="this.src='https://placehold.co/800x600/eef5fc/14305a?text=Plumbing+Repair'">
+          </div>
+          <figcaption>
+            <span>Plumbing Repair</span>
+            <span class="gallery-tag">Plumbing</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 3: Interior Painting -->
+        <figure>
+          <div class="gallery-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=800&q=80"
+              alt="Freshly painted blue interior wall with ladder and paint supplies"
+              onerror="this.src='https://placehold.co/800x600/eef5fc/14305a?text=Interior+Painting'">
+          </div>
+          <figcaption>
+            <span>Interior Painting</span>
+            <span class="gallery-tag">Painting</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 4: Exterior Painting -->
+        <figure>
+          <div class="gallery-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80"
+              alt="Clean freshly painted modern residential house exterior"
+              onerror="this.src='https://placehold.co/800x600/eef5fc/14305a?text=Exterior+Painting'">
+          </div>
+          <figcaption>
+            <span>Exterior Painting</span>
+            <span class="gallery-tag">Painting</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 5: Tap Fitting -->
+        <figure>
+          <div class="gallery-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+              alt="Modern chrome kitchen and bathroom tap fitting with running water"
+              onerror="this.src='https://placehold.co/800x600/eef5fc/14305a?text=Tap+Fitting'">
+          </div>
+          <figcaption>
+            <span>Tap Fitting</span>
+            <span class="gallery-tag">Plumbing</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 6: Electrical Lighting -->
+        <figure>
+          <div class="gallery-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
+              alt="Modern recessed ceiling LED spotlights in a renovated room"
+              onerror="this.src='https://placehold.co/800x600/eef5fc/14305a?text=Electrical+Lighting'">
+          </div>
+          <figcaption>
+            <span>Electrical Lighting</span>
+            <span class="gallery-tag">Electrical</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. ENQUIRY FORM / CONTACT PAGE VIEW (contact.html)
+         ====================================================================== -->
+    <section id="view-contact" class="page-view" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Enquiry Form</h2>
+      <p class="page-subtitle">Fill in the form below and we'll get back to you as soon as possible.</p>
+
+      <div class="contact-layout">
+        <!-- Left Contact Details Sidebar -->
+        <aside class="contact-info" aria-label="Contact Information">
+          <div class="contact-item">
+            <div class="contact-item-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Call Us</h4>
+              <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Email Us</h4>
+              <p><a href="mailto:info@localserviceprovider.in">info@localserviceprovider.in</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Service Areas</h4>
+              <p>Delhi, Gurgaon, Noida and nearby</p>
+            </div>
+          </div>
+
+          <hr class="contact-divider">
+
+          <div class="contact-help">
+            <h4>We're here to help!</h4>
+            <p>For any queries or special requests, feel free to reach out.</p>
+          </div>
+        </aside>
+
+        <!-- Right Enquiry Form -->
+        <form id="enquiryForm" onsubmit="handleFormSubmit(event)" onreset="handleFormReset()">
+          <div class="form-group">
+            <label for="customerName">Name <span class="required-star">*</span></label>
+            <input
+              type="text"
+              id="customerName"
+              name="name"
+              placeholder="Enter your name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">Phone Number <span class="required-star">*</span></label>
+            <input
+              type="tel"
+              id="customerPhone"
+              name="phone"
+              placeholder="Enter your phone number"
+              pattern="[0-9+\s\-]{8,15}"
+              title="Please enter a valid 10-digit phone number"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="customerEmail">Email Address <span class="required-star">*</span></label>
+            <input
+              type="email"
+              id="customerEmail"
+              name="email"
+              placeholder="Enter your email address"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="serviceType">Service Type <span class="required-star">*</span></label>
+            <select id="serviceType" name="service" required>
+              <option value="" disabled selected>Select a service</option>
+              <option value="Electrical Work">Electrical Work</option>
+              <option value="Plumbing Work">Plumbing Work</option>
+              <option value="Painting Work">Painting Work</option>
+              <option value="Multiple Services">Multiple Services</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Preferred Contact Method <span class="required-star">*</span></label>
+            <div class="radio-group" role="radiogroup" aria-label="Preferred Contact Method">
+              <label class="radio-option">
+                <input type="radio" name="contactMethod" value="Phone" checked required>
+                Phone
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="contactMethod" value="Email">
+                Email
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="contactMethod" value="WhatsApp">
+                WhatsApp
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerMessage">Message <span class="required-star">*</span></label>
+            <textarea
+              id="customerMessage"
+              name="message"
+              placeholder="Tell us about your requirement..."
+              required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit">Submit Enquiry</button>
+            <button type="reset">Reset Form</button>
+          </div>
+
+          <!-- Confirmation Message Box (No alert() used) -->
+          <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER (Matching All Figures & Appendix A)
+       ======================================================================== -->
+  <footer>
+    <p>&copy; 2026 Local Service Provider. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#home" onclick="navigateTo('home'); return false;">Home</a>
+      <a href="#services" onclick="navigateTo('services'); return false;">Services</a>
+      <a href="#gallery" onclick="navigateTo('gallery'); return false;">Gallery</a>
+      <a href="#areas" onclick="navigateTo('areas'); return false;">Service Areas</a>
+      <a href="#contact" onclick="navigateTo('contact'); return false;">Enquiry</a>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       CLIENT-SIDE NAVIGATION & FORM VALIDATION SCRIPT
+       ======================================================================== -->
+  <script>
+    const validPages = ['home', 'services', 'gallery', 'areas', 'contact'];
+
+    /**
+     * Switches between the 5 sitemap views (Home, Services, Gallery, Service Areas, Enquiry)
+     * and updates active navigation link styling + URL hash for direct sharing.
+     */
+    function navigateTo(pageId, updateHash = true) {
+      if (!validPages.includes(pageId)) {
+        pageId = 'home';
+      }
+
+      // Hide all views and activate target view
+      document.querySelectorAll('.page-view').forEach((section) => {
+        section.classList.remove('active-view');
+      });
+      const targetSection = document.getElementById('view-' + pageId);
+      if (targetSection) {
+        targetSection.classList.add('active-view');
+      }
+
+      // Update active state on navigation menu items
+      document.querySelectorAll('nav a[data-nav]').forEach((link) => {
+        if (link.getAttribute('data-nav') === pageId) {
+          link.classList.add('active');
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.classList.remove('active');
+          link.removeAttribute('aria-current');
+        }
+      });
+
+      // Update browser URL hash without jumping
+      if (updateHash && window.location.hash !== '#' + pageId) {
+        history.pushState({ page: pageId }, '', '#' + pageId);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Navigates directly to the Enquiry Form with a specific service pre-selected.
+     */
+    function selectServiceAndEnquire(serviceName) {
+      navigateTo('contact');
+      const serviceSelect = document.getElementById('serviceType');
+      if (serviceSelect) {
+        serviceSelect.value = serviceName;
+      }
+      const nameInput = document.getElementById('customerName');
+      if (nameInput) {
+        nameInput.focus();
+      }
+    }
+
+    /**
+     * Handles enquiry form submission with native HTML5 validation + interactive confirmation summary.
+     */
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const form = document.getElementById('enquiryForm');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const service = document.getElementById('serviceType').value;
+      const contactMethod = form.querySelector('input[name="contactMethod"]:checked').value;
+
+      const feedbackBox = document.getElementById('formFeedback');
+      feedbackBox.innerHTML = `
+        <h4>&#10004; Enquiry Received!</h4>
+        <p style="margin:0;">Thank you, <strong>${escapeHTML(name)}</strong>. Your request for <strong>${escapeHTML(service)}</strong> has been recorded. Our technician team will reach out to you via <strong>${escapeHTML(contactMethod)}</strong> (${escapeHTML(phone)}) shortly.</p>
+      `;
+      feedbackBox.classList.add('visible');
+
+      form.reset();
+    }
+
+    /**
+     * Hides confirmation feedback box when user clicks Reset Form.
+     */
+    function handleFormReset() {
+      const feedbackBox = document.getElementById('formFeedback');
+      if (feedbackBox) {
+        feedbackBox.classList.remove('visible');
+        feedbackBox.innerHTML = '';
+      }
+    }
+
+    /**
+     * Escapes HTML special characters to prevent XSS in dynamic confirmation messages.
+     */
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+    }
+
+    // Support browser back/forward buttons and direct hash URLs (e.g., index.html#services)
+    window.addEventListener('popstate', () => {
+      const hashPage = window.location.hash.replace('#', '');
+      navigateTo(validPages.includes(hashPage) ? hashPage : 'home', false);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const initialHash = window.location.hash.replace('#', '');
+      if (validPages.includes(initialHash)) {
+        navigateTo(initialHash, false);
+      }
+    });
+  </script>
+</body>
+</html>
